@@ -29,7 +29,7 @@ window.FX = window.FX || {};
     carry: T(
       `From the festival I knew adopting a tool and actually using it are different problems, so I put the same care into getting people to work this way. Changing how people work is never easy. It happened anyway.`,
       `영화제에서 도입과 실제 사용은 다른 문제라는 걸 배웠고, 여기서도 사람들이 실제로 이 방식으로 일하게 만드는 데 같은 공을 들였습니다. 방식을 바꾼다는 건 결코 쉽지 않지만, 해냈습니다.`),
-    now: T(`Running across the domains above, planned and built end to end.`, `위 영역 전반에서 운영 중입니다. 기획부터 운영까지 제가 만들었습니다.`),
+    now: T(`Planned, built, and run end to end. The company's work runs on it every day.`, `기획부터 구축, 운영까지. 회사의 업무가 매일 이 위에서 돌아갑니다.`),
   };
 
   FX.DETAIL.recorder = {

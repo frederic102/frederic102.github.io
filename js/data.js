@@ -9,8 +9,8 @@ window.FX = window.FX || {};
     foot: T("Frédéric W. Kim · Seoul", "Frédéric W. Kim · 서울"),
     h1: T(`I fix the things most people have learned to put up with.`, `남들이 그러려니 하고 넘기는 불편을, 저는 해결합니다.`),
     sub: T(
-      `Many fields taught me where work breaks. I built my company's entire workflow into one AI-based OS, from planning to daily operation.`,
-      `여러 영역을 거치며 일이 끊기는 자리를 봐 왔습니다. 회사 업무 전체를 하나의 AI 기반 OS로, 기획부터 운영까지 직접 만들었습니다.`),
+      `Many fields taught me where work breaks. One AI-based OS for my company's entire workflow: planned, built, and run end to end.`,
+      `여러 영역을 거치며 일이 끊기는 자리를 봐 왔습니다. 회사 업무 전체를 하나의 AI 기반 OS로. 기획부터 구축, 운영까지.`),
     journey: T("Ground covered", "건너온 현장"),
     index: T("Index", "목록"),
     cases: T(`Things I didn't put up with`, `그냥 넘기지 않은 것들`),
