@@ -28,69 +28,20 @@
 :lang(ko) .d-title { font-weight: 800; line-height: 1.02; letter-spacing: -.04em; }
 .d-meta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; color: var(--ink-3); font: 500 .74rem/1.4 var(--f-mono); text-transform: uppercase; }
 .d-meta i { width: 5px; height: 5px; background: var(--ink-3); }
-.d-lede { margin-top: clamp(40px, 8vh, 80px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px clamp(28px, 5vw, 80px); align-items: end; }
-.d-lede p { margin: 0; }
-.d-x {
-  font: 560 clamp(1.8rem, 3.6vw, 3.6rem)/1.02 var(--f-display); font-stretch: 82%; letter-spacing: -.035em; color: var(--ink-2); text-wrap: balance;
-}
-:lang(ko) .d-x { font-weight: 700; line-height: 1.24; letter-spacing: -.03em; }
-.d-y { font: 500 clamp(1.15rem, 1.8vw, 1.9rem)/1.4 var(--f-sans); letter-spacing: -.02em; }
-.d-y .mk {
-  padding: .06em .2em; margin-left: -.2em;
-  background: linear-gradient(var(--signal), var(--signal)) no-repeat 0 0 / 0% 100%;
-  -webkit-box-decoration-break: clone; box-decoration-break: clone;
-  animation: d-mark .9s 1s var(--ease-out) forwards;
-}
-@keyframes d-mark { to { background-size: 100% 100%; color: var(--on-signal); } }
 @keyframes d-rise { from { opacity: 0; transform: translateY(.25em); } }
 
-/* sections: label column + content column */
-.d-sec {
-  display: grid; grid-template-columns: minmax(160px, 3fr) 9fr; gap: 20px clamp(24px, 5vw, 80px);
-  padding: clamp(48px, 9vh, 96px) 0; border-bottom: 1px solid var(--line);
-}
-.d-label {
-  margin: 0; align-self: start; position: sticky; top: 84px;
-  font: 500 .72rem/1.4 var(--f-mono); text-transform: uppercase; color: var(--ink-2);
-  display: flex; align-items: center; gap: 10px;
-}
-.d-label::before { content: ""; width: 8px; height: 8px; background: var(--signal); flex: none; }
-.d-sec > :not(.d-label) { grid-column: 2; }
-.d-why { margin: 0; max-width: 34ch; font: 500 clamp(1.4rem, 2.3vw, 2.2rem)/1.3 var(--f-sans); letter-spacing: -.025em; }
-:lang(ko) .d-why { line-height: 1.6; letter-spacing: -.04em; }
+/* one editorial flow: a large opening line, then short paragraphs; the diagram sits inline */
+.d-body { max-width: 760px; padding: clamp(48px, 9vh, 96px) 0; display: grid; gap: clamp(20px, 3.4vh, 32px); }
+.d-p { margin: 0; max-width: 40em; font: 400 clamp(1.08rem, 1.3vw, 1.28rem)/1.7 var(--f-sans); color: var(--ink-2); letter-spacing: -.01em; }
+.d-lead { font: 560 clamp(1.7rem, 3.2vw, 3rem)/1.12 var(--f-display); font-stretch: 84%; letter-spacing: -.03em; color: var(--ink); text-wrap: balance; }
+:lang(ko) .d-p { line-height: 1.85; letter-spacing: -.02em; }
+:lang(ko) .d-lead { font-weight: 700; line-height: 1.32; letter-spacing: -.03em; }
+.d-p + .d-p:not(.d-lead) { margin-top: -6px; }
 
-.d-how { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
-.d-how li {
-  display: grid; gap: 14px; align-content: start;
-  padding: 22px 24px 28px 0; border-bottom: 1px solid var(--line); font-size: clamp(1rem, 1.15vw, 1.08rem); color: var(--ink-2);
-}
-.d-how li:nth-child(odd) { border-right: 1px solid var(--line); }
-.d-how li:nth-child(even) { padding-left: 24px; }
-.d-n { font: 500 .72rem/1 var(--f-mono); color: var(--accent); }
-.fx .d-sec .d-how li { transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i) * 70ms + 150ms); }
-.fx .d-sec:not(.in) .d-how li { opacity: 0; transform: translateY(16px); }
+.d-repo { margin-top: 8px; text-decoration: none; justify-self: start; }
 
-.d-not { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.d-not li { position: relative; padding-left: 30px; color: var(--ink-2); font-size: clamp(1rem, 1.2vw, 1.1rem); }
-.d-not li::before { content: ""; position: absolute; left: 4px; top: .6em; width: 8px; height: 8px; border: 1.5px solid var(--ink-3); }
-
-.d-carry {
-  margin: 0; max-width: 30ch;
-  font: 560 clamp(1.6rem, 3vw, 2.8rem)/1.08 var(--f-display); font-stretch: 85%; letter-spacing: -.035em; color: var(--ink);
-}
-:lang(ko) .d-carry { font-weight: 700; line-height: 1.38; letter-spacing: -.03em; }
-
-.d-sec-now > p { margin: 0; }
-.d-now { position: relative; isolation: isolate; justify-self: start; max-width: 52ch; padding: .3em .4em; font-weight: 500; font-size: clamp(1.1rem, 1.5vw, 1.35rem); }
-.d-now .sweep { position: absolute; inset: 0; z-index: -1; background: var(--signal); transform-origin: left; transform: scaleX(0); transition: transform .9s .3s var(--ease-out); }
-.d-sec.in .d-now { color: var(--on-signal); transition: color .3s .7s; }
-.d-sec.in .d-now .sweep { transform: scaleX(1); }
-.d-next { margin-top: 18px !important; color: var(--ink-2); display: flex; gap: 14px; flex-wrap: wrap; }
-.d-next span { font: 500 .72rem/1.4 var(--f-mono); text-transform: uppercase; color: var(--accent); padding-top: .25em; }
-.d-repo { margin-top: 26px; text-decoration: none; justify-self: start; }
-
-/* the full Work OS diagram spans both columns */
-.d-diagram { display: block; }
+/* the Work OS diagram breaks out of the text column, inline in the flow */
+.d-diagram { margin: clamp(8px, 2vh, 20px) 0; width: min(100vw - 2 * var(--gutter), 1100px); }
 .d-diagram .osd { padding: 0; }
 
 /* prev / next */
@@ -112,19 +63,9 @@
 ::view-transition-group(ttl) { animation-duration: .5s; animation-timing-function: cubic-bezier(.2, .7, .1, 1); }
 
 @media (max-width: 819.98px) {
-  .d-lede { grid-template-columns: 1fr; }
-  .d-sec { grid-template-columns: 1fr; }
-  .d-sec > :not(.d-label) { grid-column: 1; }
-  .d-label { position: static; }
-  .d-how { grid-template-columns: 1fr; }
-  .d-how li:nth-child(odd) { border-right: 0; }
-  .d-how li:nth-child(even) { padding-left: 0; }
   .d-nav { grid-template-columns: 1fr; }
   .d-go-next { text-align: left; border-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .d-title { animation: none; }
-  .d-y .mk { animation: none; background-size: 100% 100%; color: var(--on-signal); }
-  .d-now .sweep { transition: none; transform: none; }
-  .d-sec .d-now { color: var(--on-signal); }
 }

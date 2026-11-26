@@ -40,7 +40,7 @@ window.FX = window.FX || {};
     // the call recorder's real screens (labels from its strings), app name replaced by a plain title
     recorder: {
       steps: [
-        T("Ready to record.", "녹음 대기 중."),
+        T("Ready to record every call.", "모든 통화 녹음 대기 중."),
         T("A finished call shows up in the list.", "끝난 통화가 목록에 쌓입니다."),
         T("It gets summed up.", "통화를 정리합니다."),
         T("A short summary and the to-dos.", "짧은 요약과 할 일."),

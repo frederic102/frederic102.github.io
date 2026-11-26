@@ -28,33 +28,29 @@ window.FX = window.FX || {};
     ],
     hint: T("Move across the surface", "표면 위를 움직여 보세요"),
     // detail overlay section labels
+    // detail overlay: no section labels, only navigation
     d: {
-      why: T("Why it bugged me", "왜 불편했나"),
-      how: T("How I got around it", "어떻게 풀었나"),
-      not: T("What I chose not to do", "일부러 안 한 것"),
-      carry: T("What I carried over", "가져온 시야"),
-      now: T("Now", "지금"),
       next: T("Next", "다음"),
       prev: T("Previous", "이전"),
       repo: T("Source on GitHub", "GitHub에서 소스 보기"),
     },
   };
 
-  // x = friction line (big, struck through on scroll), y = the fix (small, assembles)
+  // x = friction line, y = the fix (marked)
   FX.ITEMS = [
     { id: "workos", kind: "case", name: T("Work OS", "업무 OS"), title: T("Work OS", "업무 OS"), meta: T("At work", "회사에서"),
       s: T("Every team on its own file version.", "팀마다 다른 버전의 파일."), st: T("90% less eval data work", "평가 데이터 시간 90% 단축"),
       x: T(`Everyone on a different version of the file, every team talking from inside its own silo.`,
            `각자 다른 버전의 파일, 사일로에 갇힌 소통.`),
-      y: T(`I rebuilt the company's work as one AI-based OS, from planning through running it.`,
-           `회사 업무 전체를 하나의 AI 기반 OS로. 기획부터 운영까지.`) },
+      y: T(`The company's work, rebuilt as one AI-based OS. Planned, built and run.`,
+           `회사 업무 전체를 하나의 AI 기반 OS로. 기획부터 구축, 운영까지.`) },
     // products not yet public go by a plain description instead of their name (owner 2026-11-27); MiDa keeps its name
     { id: "recorder", kind: "case", name: T("Call recorder", "통화 녹음 앱"), title: T("Call recorder", "통화 녹음 앱"), meta: T("Android", "안드로이드"),
-      s: T("Stock call recording is boxed in.", "제한투성이 기본 통화 녹음."), st: T("Pre-release", "공개 준비 중"),
-      x: T(`Call recording on Android is boxed in, and it tells the other person.`,
-           `안드로이드 통화 녹음은 제한투성이에, 상대에게 안내까지.`),
-      y: T(`An app that records my calls and sums them up for me.`,
-           `통화를 녹음하고 요약까지 해 주는 앱.`) },
+      s: T("Stock Android records only some calls.", "일부 통화만 녹음되는 순정 안드로이드."), st: T("Pre-release", "공개 준비 중"),
+      x: T(`On stock Android, only designated numbers or completely unknown numbers get recorded.`,
+           `순정 안드로이드에서는 지정한 번호나 아예 모르는 번호만 녹음됩니다.`),
+      y: T(`Every call recorded, without rooting, and summed up into a short summary and to-dos.`,
+           `루팅 없이 모든 통화를 녹음하고, 짧은 요약과 할 일로 정리합니다.`) },
     { id: "festival", kind: "case", name: T("Festival", "영화제"), title: T("Film festival guests", "영화제 해외 게스트"), meta: T("2023 to 2024", "2023~2024"),
       s: T("Coordination scattered everywhere.", "산발적인 조율."), st: T("until 2024.07", "2024.07까지"),
       x: T(`Coordination scattered everywhere, and the outcome depended on who picked it up.`,
