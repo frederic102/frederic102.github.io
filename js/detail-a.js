@@ -24,10 +24,14 @@ window.FX = window.FX || {};
   // pre-release: overview only, no mechanism detail (owner 2026-11-27)
   FX.DETAIL.recorder = {
     body: [
-      T(`On stock Android, calls are recorded automatically only for numbers you designate, or for numbers it has never seen.`,
-        `순정 안드로이드에서는 지정한 번호나 아예 모르는 번호만 자동으로 통화가 녹음됩니다.`),
-      T(`Now every call is recorded, without rooting. Each one sits in a single list and turns into a short summary and to-dos.`,
-        `이제 루팅 없이 모든 통화가 녹음됩니다. 통화는 한 목록에 모이고, 짧은 요약과 할 일로 정리됩니다.`),
+      T(`On stock Android, calls are recorded automatically only for numbers you designate, or for numbers it has never seen. Everything else slips through, and the call you need later is usually the one that wasn't kept.`,
+        `순정 안드로이드에서는 지정한 번호나 아예 모르는 번호만 자동으로 통화가 녹음됩니다. 나머지는 그대로 흘러가고, 나중에 꼭 필요한 통화는 대개 남아 있지 않습니다.`),
+      T(`Now every call is recorded, without rooting. Incoming or outgoing, saved contact or not, both voices.`,
+        `이제 루팅 없이 모든 통화가 녹음됩니다. 수신이든 발신이든, 연락처에 있든 없든, 양쪽 목소리 모두.`),
+      T(`Calls sit in one list by date. Search by name or number, play one back, share it, or export a batch.`,
+        `통화는 날짜별 목록 하나에 모입니다. 이름이나 번호로 찾고, 다시 듣고, 공유하고, 한꺼번에 내보냅니다.`),
+      T(`Each call can become a short summary, with the to-dos, promises, schedules and amounts pulled out. A call is about as private as data gets, so the text stays on the phone.`,
+        `통화마다 짧은 요약을 만들고, 할 일, 약속, 일정, 금액을 따로 뽑아 둡니다. 통화만큼 사적인 데이터는 없어서, 텍스트는 폰 밖으로 나가지 않습니다.`),
     ],
   };
 
