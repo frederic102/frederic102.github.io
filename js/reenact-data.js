@@ -37,21 +37,25 @@ window.FX = window.FX || {};
       lit: [0, 2, 6, 7],
     },
 
-    reco: {
+    // the call recorder's real screens (labels from its strings), app name replaced by a plain title
+    recorder: {
       steps: [
-        T("A call comes in. Recording starts by itself, both voices.", "전화가 오면 녹음이 알아서 시작됩니다. 양쪽 목소리 모두."),
-        T("Saved with the number and the direction in the file name.", "파일 이름에 번호와 수신/발신 방향이 들어갑니다."),
-        T("While the phone charges, AI on the phone reads the call.", "충전 중일 때 폰 안 AI가 통화를 읽습니다."),
-        T("Summary, to-dos and appointments. The text stays on the phone.", "요약, 할 일, 약속. 통화 텍스트는 폰 밖으로 나가지 않습니다."),
+        T("Ready to record.", "녹음 대기 중."),
+        T("A finished call shows up in the list.", "끝난 통화가 목록에 쌓입니다."),
+        T("It gets summed up.", "통화를 정리합니다."),
+        T("A short summary and the to-dos.", "짧은 요약과 할 일."),
       ],
-      noRoot: T("No root", "루팅 없음"),
-      incoming: T("Incoming call", "수신 전화"), unsaved: T("Not in contacts", "저장 안 된 번호"),
-      rec: T("Recording both sides", "양쪽 녹음 중"),
-      list: T("Recordings", "녹음"), today: T("Today", "오늘"), earlier: T("Yesterday", "어제"),
-      charging: T("Charging", "충전 중"), onPhone: T("Reading the call on this phone", "이 폰 안에서 통화를 읽는 중"),
-      offline: T("Nothing leaves the phone", "폰 밖으로 나가는 것 없음"),
-      summary: T("Summary", "요약"),
-      chips: [T("To-do: revised file by Fri", "할 일: 금요일까지 수정 파일"), T("Appointment: pickup Thu", "약속: 목요일 픽업"), T("Amount: as agreed", "금액: 합의한 그대로")],
+      title: T("Calls", "통화"), ready: T("Ready to record", "녹음 대기 중"), search: T("Search by name or number", "이름이나 번호로 검색"),
+      today: T("Today", "오늘"), yesterday: T("Yesterday", "어제"), analyzed: T("Analyzed", "분석됨"),
+      rows: [
+        { who: "010-0000-1234", dir: T("↙ Incoming", "↙ 수신"), len: T("42 min 10 s", "42분 10초"), at: "14:12", init: "#", c: 0 },
+        { who: "Kim", dir: T("↗ Outgoing", "↗ 발신"), len: T("3 min 2 s", "3분 2초"), at: "18:03", init: "K", c: 1 },
+        { who: "010-0000-9012", dir: T("↙ Incoming", "↙ 수신"), len: T("11 min 47 s", "11분 47초"), at: "09:21", init: "#", c: 2, done: true },
+      ],
+      summary: T("Summary", "요약"), todos: T("To-dos", "할 일"), schedule: T("Schedule", "일정"), money: T("Money", "금액"),
+      them: T("Them", "상대가"), todo: T("Send the revised file", "수정 파일 보내기"), due: T("Due Fri", "금요일까지"),
+      when: T("Pickup, Thursday", "목요일 픽업"), amount: T("Budget as agreed", "합의한 예산 그대로"),
+      transcript: T("Transcript · 214 lines", "전사 · 214줄"),
     },
 
     festival: {

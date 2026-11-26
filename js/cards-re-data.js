@@ -1,47 +1,53 @@
-// Card reenactment captions (facts from detail-b.js) and fake example data shown inside the mock UIs.
+// Card reenactments: step captions (facts from detail-b.js) and the fake data shown inside each recreated app screen.
+// In-app labels are the apps' own wording; the photo app's UI exists only in Korean and the capture app's only in English.
 window.FX = window.FX || {};
 ((FX) => {
   const T = (en, ko) => ({ en, ko });
 
   FX.CRE = {
-    trove: {
+    photos: {
       steps: [
-        T("The camera opens the ultrawide lens the phone hides.", "카메라가 폰이 숨겨 둔 초광각 렌즈를 엽니다."),
-        T("The photo lands in the app's own gallery.", "사진은 앱 자체 갤러리에 들어갑니다."),
-        T("On Wi-Fi it backs up to my own server.", "Wi-Fi에서 내 서버로 백업됩니다."),
+        T("Take a photo.", "사진을 찍습니다."),
+        T("It shows up in the gallery.", "갤러리에 바로 들어옵니다."),
+        T("It backs up to my own server.", "내 서버로 백업됩니다."),
       ],
-      lens: ["0.5x", "1x", "5x"], gallery: T("Gallery", "갤러리"), server: T("My server", "내 서버"), wifi: T("Wi-Fi only", "Wi-Fi만"),
-      photos: T("photos", "장"),
     },
     mida: {
       steps: [
-        T("Paste a link and it downloads.", "링크를 붙이면 받습니다."),
-        T("It checks the video and audio are really there.", "영상과 음성이 실제로 들어 있는지 확인합니다."),
-        T("Shrink to a target size, or keep only the audio.", "목표 용량으로 줄이거나, 음성만 뽑습니다."),
+        T("Paste a link and press Download.", "링크를 붙이고 Download를 누릅니다."), // MiDa is public: unchanged
+        T("It downloads, and only marks it Done once the file checks out.", "받고 나서, 파일이 제대로일 때만 Done으로 표시합니다."),
+        T("Or pull just the audio out of a recording.", "녹화에서 음성만 뽑을 수도 있습니다."),
       ],
-      url: "https://video.example/watch?v=demo", file: "clip.mp4",
-      video: T("Video", "영상"), audio: T("Audio", "음성"), ok: T("checked", "확인"),
-      shrink: T("clip.mp4 to 25 MB", "clip.mp4, 25MB로"), only: T("meeting.mp4 to audio only (M4A)", "meeting.mp4, 음성만 (M4A)"),
     },
-    cue: {
+    assistant: {
       steps: [
-        T("One window, with my own key or a local model.", "창 하나에서, 내 키나 로컬 모델로."),
-        T("An answer stalls halfway.", "답이 도중에 멈춥니다."),
-        T("Another AI finishes it in the same turn.", "같은 턴 안에서 다른 AI가 끝까지 답합니다."),
+        T("Pick the AI to work with.", "함께 일할 AI를 고릅니다."),
+        T("Ask in one window.", "창 하나에서 묻습니다."),
+        T("Get the whole answer.", "답을 끝까지 받습니다."),
       ],
-      keys: [T("My key", "내 키"), T("Local model", "로컬 모델")],
+      newChat: T("New chat", "새 대화"), search: T("Search sessions...", "세션 검색..."),
+      recent: [T("Trip plan", "여행 일정"), T("Weekly notes", "주간 메모"), T("Email draft", "메일 초안")],
+      models: T("Search models", "모델 검색"),
+      fast: T("Fast · runs well on this PC", "Fast · runs well on this PC"), cloud: T("Cloud · runs on a server", "Cloud · runs on a server"),
       ask: T("Plan three days in a new city", "새 도시에서 3일 일정 짜 줘"),
-      stalled: T("stopped", "멈춤"), backup: T("Finished by another AI", "다른 AI가 이어서 완료"),
+      a1: T("Day 1: old town on foot, lunch at the market.", "1일차: 구시가지 걷기, 시장에서 점심."),
+      a2: T("Day 2: museum in the morning,", "2일차: 오전엔 박물관,"),
+      a3: T(" river walk at sunset. Day 3: a short day trip, back by six.", " 해 질 녘엔 강변 산책. 3일차: 가까운 근교 다녀오기."),
+      composer: T("Message...", "메시지 보내기..."),
     },
-    crumb: {
+    saves: {
       steps: [
-        T("It catches what I copy, screenshot or scroll past.", "복사한 것, 캡처, 지나가며 본 글을 모읍니다."),
-        T("The You tab groups it into a few themes.", "You 탭이 몇 개의 큰 주제로 묶습니다."),
-        T("The Today tab hands back three picks a day.", "Today 탭이 하루 세 개를 골라 돌려줍니다."),
+        T("Things I save land in one place.", "저장한 것들이 한곳에 모입니다."),
+        T("See what I've been into lately.", "요즘 내 관심사가 보입니다."),
+        T("Look back over a longer stretch.", "더 긴 기간으로 돌아봅니다."),
       ],
-      kinds: [T("Copied link", "복사한 링크"), T("Screenshot", "스크린샷"), T("Post", "게시물")],
-      themes: [[T("Theme A", "주제 A"), 12], [T("Theme B", "주제 B"), 7], [T("Theme C", "주제 C"), 4]],
-      you: "You", today: "Today",
+      items: [
+        { kind: "link", title: "Slow travel, one city at a time", meta: "Link · Nov 27" },
+        { kind: "shot", title: "Screenshot: colour palette", meta: "Screenshot · Nov 27" },
+        { kind: "post", title: "Home cafe setups worth copying", meta: "Threads · Nov 26" },
+      ],
+      week: { n: "23", cmp: "8 more than last week", topics: [["Travel", 9], ["Home cafe", 6], ["Design tools", 4]] },
+      quarter: { n: "148", cmp: "31 more than last quarter", topics: [["Travel", 41], ["Design tools", 33], ["Home cafe", 22]] },
     },
   };
 })(window.FX);

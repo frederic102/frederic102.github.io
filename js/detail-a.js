@@ -1,4 +1,4 @@
-// Detail page copy, part 1: Work OS, reco, Festival. Sources are listed in the build report.
+// Detail page copy, part 1: Work OS, the call recorder, Festival. Sources are listed in the build report.
 // Work OS: structure only. Nothing about how data is handled, stored or accessed.
 window.FX = window.FX || {};
 ((FX) => {
@@ -32,33 +32,16 @@ window.FX = window.FX || {};
     now: T(`Running across the domains above, planned and built end to end.`, `위 영역 전반에서 운영 중입니다. 기획부터 운영까지 제가 만들었습니다.`),
   };
 
-  FX.DETAIL.reco = {
+  FX.DETAIL.recorder = {
+    // pre-release: overview only, no mechanism detail (owner 2026-11-27)
     why: T(
-      `When I moved to Android, automatic call recording was the one thing I couldn't live without, and the stock option was boxed in. The built-in dialer only records automatically for unknown or hand-picked numbers, and it announces the recording to the other person. I didn't want to root my phone to get around that.`,
-      `안드로이드로 넘어오고 가장 못 참겠던 게 통화 자동녹음이었습니다. 기본 전화 앱은 모르는 번호나 직접 고른 번호만 자동으로 녹음하고, 상대에게 녹음 안내가 나갑니다. 그렇다고 루팅까지 하고 싶지는 않았습니다.`),
+      `When I moved to Android, automatic call recording was the one thing I couldn't live without, and the built-in option was boxed in.`,
+      `안드로이드로 넘어오고 가장 아쉬웠던 게 통화 자동녹음이었는데, 기본 기능은 제한이 많았습니다.`),
     how: [
-      T(`Every incoming and outgoing call is recorded automatically, saved contact or not, with both voices.`,
-        `수신, 발신 통화를 연락처 저장 여부와 상관없이 전부 자동으로 녹음합니다. 양쪽 목소리가 다 담깁니다.`),
-      T(`Setup happens on the phone alone, through a step-by-step wizard that opens the right settings screen for you (Android 12 and up).`,
-        `처음 설정은 폰 하나로 끝납니다. 단계별 안내가 필요한 설정 화면을 바로 열어 줍니다 (Android 12 이상).`),
-      T(`If the phone reboots or the recorder stops, the app brings it back by itself.`,
-        `재부팅되거나 녹음 엔진이 멈추면 앱이 알아서 다시 살립니다.`),
-      T(`File names carry the number and the direction. The app lists by date, searches, plays back, shares, exports to zip and shows stats.`,
-        `파일 이름에 번호와 수신/발신 방향이 들어갑니다. 날짜별 목록, 검색, 재생, 공유, zip 내보내기, 통계까지 앱에서 됩니다.`),
-      T(`Optional AI that runs only on the phone: a transcript, a three-sentence summary, to-dos, promises, appointments and amounts of money. It works while the phone charges.`,
-        `원하면 폰 안에서만 도는 AI가 전사, 세 문장 요약, 할 일, 약속, 일정, 금액을 뽑습니다. 충전 중일 때 처리합니다.`),
-      T(`English by default, Korean included.`, `영어가 기본이고 한국어를 지원합니다.`),
+      T(`Calls are recorded and kept in one list on the phone.`, `통화를 녹음해 폰 안의 목록 하나에 모읍니다.`),
+      T(`A call can be summed up into a short summary and to-dos.`, `통화를 짧은 요약과 할 일로 정리할 수 있습니다.`),
     ],
-    not: [
-      T(`No root, no bootloader unlock, no factory reset.`, `루팅, 부트로더 해제, 초기화를 요구하지 않습니다.`),
-      T(`No server and no cloud for the AI. A call is about as private as data gets, so the text stays on the phone.`,
-        `AI에 서버도 클라우드도 쓰지 않습니다. 통화만큼 사적인 데이터가 없어서, 통화 텍스트는 폰 밖으로 나가지 않습니다.`),
-      T(`No Play Store.`, `Play 스토어에는 올리지 않습니다.`),
-    ],
-    now: T(`Two-sided recording is verified on one device. The on-device summary has run on real calls, and its end-to-end check isn't finished yet.`,
-      `양쪽 녹음은 기기 1대에서 검증했습니다. 폰 안 AI 요약은 실제 통화로 돌려 봤고, 처음부터 끝까지 이어지는 점검은 아직 끝나지 않았습니다.`),
-    next: T(`An in-app self-test so other phones can be checked and added to the supported list.`,
-      `다른 기기도 확인해 지원 목록에 올릴 수 있도록, 앱 안 자가 점검을 붙이는 게 다음입니다.`),
+    now: T(`Pre-release. I use it every day.`, `공개 준비 중이고, 매일 씁니다.`),
   };
 
   FX.DETAIL.festival = {

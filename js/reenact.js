@@ -26,20 +26,24 @@
       `<ul class="os-apps">${apps}</ul><p class="os-agents mono">${esc(L(R.agents))}</p></div>` +
       `<ul class="os-sealed" aria-label="${esc(L(O.ui.sealed))}">${sealed}</ul>`;
   }
-  function reco() {
-    const R = FX.RE.reco, S = FX.UI.sum;
-    const bars = Array.from({ length: 28 }, (_, i) => `<b style="--h:${(0.25 + 0.75 * Math.abs(Math.sin(i * 0.9) * Math.cos(i * 0.31))).toFixed(2)}"></b>`).join("");
-    const row = (dir, num, dur, cls = "") => `<li class="${cls}"><i class="mono">${dir}</i><span>${num}</span><em class="mono">${dur}</em></li>`;
-    return `<div class="phone"><div class="ph-bar mono"><span>14:12</span><span class="nr">${esc(L(R.noRoot))}</span><span class="bat"><b></b></span></div>` +
-      `<div class="scr s0"><p class="mono dim">${esc(L(R.incoming))}</p><p class="num">010-0000-1234</p><p class="dim">${esc(L(R.unsaved))}</p>` +
-      `<div class="wave">${bars}</div><p class="rec mono"><b></b>${esc(L(R.rec))} 00:12</p></div>` +
-      `<div class="scr s1"><p class="ph-h">${esc(L(R.list))}</p><p class="mono dim">${esc(L(R.today))}</p><ul class="files">` +
-      row("in", "in_010-0000-1234_1412.m4a", "42:10", "new") + `</ul><p class="mono dim">${esc(L(R.earlier))}</p><ul class="files">` +
-      row("out", "out_010-0000-5678_1803.m4a", "03:02") + row("in", "in_010-0000-9012_0921.m4a", "11:47") + `</ul></div>` +
-      `<div class="scr s2"><p class="ph-h">in_010-0000-1234_1412</p><p class="chg mono"><b></b>${esc(L(R.charging))}</p>` +
-      `<p class="dim">${esc(L(R.onPhone))}</p><div class="prog"><b></b></div><p class="mono dim">${esc(L(R.offline))}</p></div>` +
-      `<div class="scr s3"><p class="ph-h">${esc(L(R.summary))}</p><ul class="sum3">${S.map((s) => `<li>${esc(L(s))}</li>`).join("")}</ul>` +
-      `<ul class="chips">${R.chips.map((c) => `<li>${esc(L(c))}</li>`).join("")}</ul></div></div>`;
+  // the call recorder: its main list (status pill, search, day groups, rows) and its AI detail cards, inside the site's phone frame
+  function recorder() {
+    const R = FX.RE.recorder, S = FX.UI.sum;
+    const row = (r, cls) => `<li class="${cls}"><i class="av a${r.c}">${r.init}</i><span class="rt"><b>${esc(r.who)}</b>` +
+      `<small>${esc(L(r.dir))}  ·  ${esc(L(r.len))}</small></span><span class="rr"><small>${r.at}</small>` +
+      `<em>${esc(L(R.analyzed))}</em></span></li>`;
+    const card = (h, body) => `<div class="pr-card"><p class="pr-h">${esc(L(h))}</p>${body}</div>`;
+    const list = `<div class="scr pr-list" data-on="0,1,2"><div class="pr-head"><b>${esc(L(R.title))}</b><span class="pill"><i></i>${esc(L(R.ready))}</span></div>` +
+      `<p class="pr-search">${esc(L(R.search))}</p><p class="pr-day nw">${esc(L(R.today))}</p><ul class="pr-rows">${row(R.rows[0], "nw")}</ul>` +
+      `<p class="pr-day">${esc(L(R.yesterday))}</p><ul class="pr-rows">${row(R.rows[1], "")}${row(R.rows[2], "done")}</ul></div>`;
+    const detail = `<div class="scr pr-detail" data-on="3"><div class="pr-dh"><i class="back"></i><span><b>${esc(R.rows[0].who)}</b>` +
+      `<small>${esc(L(R.rows[0].dir))}  ·  ${esc(L(R.rows[0].len))}</small></span></div>` +
+      card(R.summary, `<p class="pr-t">${S.map((s) => esc(L(s))).join(". ")}.</p>`) +
+      card(R.todos, `<p class="pr-todo"><em>${esc(L(R.them))}</em><span>${esc(L(R.todo))}<small>${esc(L(R.due))}</small></span></p>`) +
+      card(R.schedule, `<p class="pr-t">${esc(L(R.when))}</p>`) + card(R.money, `<p class="pr-t">${esc(L(R.amount))}</p>`) +
+      `<p class="pr-card pr-tr">${esc(L(R.transcript))}<i></i></p></div>`;
+    return `<div class="dev-phone"><div class="dev-screen p-rec"><div class="sbar"><span>14:12</span><b><span class="chg"></span><i></i></b></div>` +
+      `<div class="pr-body">${list}${detail}</div></div></div>`;
   }
 
   function festival() {
@@ -54,10 +58,10 @@
       `<table><thead>${head}</thead><tbody>${rows}</tbody></table><p class="fv-team mono">${esc(L(R.team))}</p></div>`;
   }
 
-  const BUILD = { workos, reco, festival };
+  const BUILD = { workos, recorder, festival };
   const STEPS = {
     workos: () => [...FX.OS.flow, FX.RE.workos.fitTitle].map((t, i) => [t, FX.RE.workos.steps[i]]),
-    reco: () => FX.RE.reco.steps.map((t) => [null, t]),
+    recorder: () => FX.RE.recorder.steps.map((t) => [null, t]),
     festival: () => FX.RE.festival.steps.map((t) => [null, t]),
   };
 
@@ -66,7 +70,7 @@
   const stage = (id) => {
     const n = count(id);
     const cls = Array.from({ length: n - 1 }, (_, i) => `r${i + 1}`).join(" ");
-    return `<div class="re re-${id} ${cls}" data-re="${id}" data-steps="${n}" data-step="${n - 1}">${BUILD[id]()}</div>`;
+    return FX.screensAt(`<div class="re re-${id} ${cls}" data-re="${id}" data-steps="${n}" data-step="${n - 1}">${BUILD[id]()}</div>`, n - 1);
   };
   // the step list that narrates the stage; the current step is marked
   const rail = (id) => `<ol class="re-rail" data-rail="${id}">${STEPS[id]().map(([t, d], i) =>
@@ -77,6 +81,7 @@
     if (+el.dataset.step === k) return;
     el.dataset.step = k;
     for (let j = 1; j < +el.dataset.steps; j += 1) el.classList.toggle(`r${j}`, k >= j);
+    FX.showScreens(el, k);
     const pad = (v) => String(v).padStart(2, "0");
     const n = el.closest(".case-plate")?.querySelector(".plate-n");
     if (n) n.textContent = `${pad(k + 1)} / ${pad(el.dataset.steps)}`;

@@ -47,13 +47,14 @@
       `</div></article>`).join("");
   }
 
-  // each product card leads with its looping reenactment (cards-re.js)
+  // each product card: name (or plain description) and status on top, the looping reenactment (cards-re.js), then the lines
   function cards() {
     return FX.ITEMS.filter((it) => it.kind === "card").map((it) => {
       const stage = FX.cardRe?.has(it.id) ? FX.cardRe.stage(it.id) : "";
-      return `<article class="card card-${it.id} reveal" data-card="${it.id}">${stage}` +
-        `<div class="card-body"><div class="card-top"><h3><button type="button" class="link" data-open="${it.id}">${esc(L(it.title))}</button></h3>` +
-        `<span class="st">${esc(L(it.st))}</span></div>${lines(it)}${more(it.id)}</div></article>`;
+      return `<article class="card card-${it.id} reveal" data-card="${it.id}">` +
+        `<div class="card-top"><h3><button type="button" class="link" data-open="${it.id}">${esc(L(it.title))}</button></h3>` +
+        `<span class="st">${esc(L(it.st))}</span></div>${stage}` +
+        `<div class="card-body">${lines(it)}${more(it.id)}</div></article>`;
     }).join("");
   }
 

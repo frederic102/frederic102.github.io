@@ -1,30 +1,19 @@
-// Detail page copy, part 2: Trove, MiDa, Cue, Crumb. Counts from the repos are left out on purpose (content-rules 1.11).
+// Detail page copy, part 2: photo backup app, MiDa, AI desktop app, capture collector. Counts from the repos are left out on purpose (content-rules 1.11).
 window.FX = window.FX || {};
 ((FX) => {
   const T = (en, ko) => ({ en, ko });
   FX.DETAIL = FX.DETAIL || {};
 
-  FX.DETAIL.trove = {
+  // pre-release products (photos, assistant, saves): overview only, no mechanism detail (owner 2026-11-27)
+  FX.DETAIL.photos = {
     why: T(
-      `Google Photos meant a subscription and a storage ceiling, and I kept hearing about accounts getting locked with no reason given. On top of that, my phone camera was held back from what its hardware could do. I wanted my photos back in my own hands. Call it data sovereignty.`,
-      `구글 포토는 구독료와 용량이 늘 걸렸고, 사유도 모른 채 계정 접근이 막히는 사례를 여럿 접했습니다. 폰 카메라는 성능에 족쇄가 채워져 있었고요. 내 사진은 내가 쥐고 싶었습니다. 데이터 주권 문제입니다.`),
+      `Photo subscriptions, storage ceilings and accounts locked without a reason given. I wanted my photos back in my own hands.`,
+      `구독료와 용량 제한, 이유 없이 막히는 계정. 내 사진은 내가 쥐고 싶었습니다.`),
     how: [
-      T(`A self-hosted server for the library and a native Android app on the phone.`, `사진 라이브러리는 제가 돌리는 서버에, 폰에는 네이티브 안드로이드 앱을 두었습니다.`),
-      T(`The app is a full gallery on its own, even with no server. Once a server is added, backup runs automatically over Wi-Fi only.`,
-        `서버가 없어도 앱 자체로 완전한 갤러리입니다. 서버를 붙이면 Wi-Fi에서만 자동으로 백업합니다.`),
-      T(`Search in plain Korean or English, face grouping, albums, place-based albums and duplicate detection.`,
-        `한국어나 영어 문장으로 찾는 검색, 얼굴 묶기, 앨범, 장소별 자동 앨범, 중복 찾기.`),
-      T(`The camera opens the ultrawide lens the phone hides, found by probing the camera's own characteristics. One finger zooms from ultrawide to high zoom, and high-zoom shots get on-device super-resolution.`,
-        `카메라는 폰이 숨겨 둔 초광각 렌즈를 엽니다. 렌즈 ID를 박아 두지 않고 카메라 특성을 조사해서 찾습니다. 손가락 하나로 초광각부터 고배율까지 이어서 줌하고, 고배율 사진은 폰 안에서 초해상도로 다듬습니다.`),
-      T(`A Google Takeout importer, written from scratch, to bring the old library over.`, `기존 라이브러리를 옮겨 오는 구글 테이크아웃 가져오기를 처음부터 새로 짰습니다.`),
-      T(`A memories feed: on this day, trips, people.`, `그날의 사진, 여행, 사람별로 묶어 주는 추억 피드.`),
+      T(`A gallery and camera app on the phone, with the library on my own server.`, `폰에는 갤러리와 카메라 앱, 라이브러리는 내 서버에.`),
+      T(`Backups happen on their own.`, `백업은 알아서 됩니다.`),
     ],
-    not: [
-      T(`The AI edit tools call an outside service, so they stay off until I turn them on.`,
-        `AI 편집 기능은 외부 서비스를 부르기 때문에, 제가 켜기 전까지는 꺼져 있습니다.`),
-    ],
-    now: T(`Alpha, verified on one device. I use it every day on my phone.`, `알파 단계, 기기 1대에서 검증했습니다. 저는 매일 제 폰에서 씁니다.`),
-    next: T(`Getting photo dates and places right across the whole library.`, `라이브러리 전체에서 사진 날짜와 장소를 바로잡는 작업을 다듬고 있습니다.`),
+    now: T(`Pre-release. I use it every day on my phone.`, `공개 준비 중이고, 매일 제 폰에서 씁니다.`),
   };
 
   FX.DETAIL.mida = {
@@ -52,52 +41,25 @@ window.FX = window.FX || {};
     link: "https://github.com/frederic102/mida",
   };
 
-  FX.DETAIL.cue = {
+  FX.DETAIL.assistant = {
     why: T(
-      `Answers kept cutting out halfway or hitting a limit, and I'd have to send them again. I was paying for several AI services and jumping between their windows. And the tools that could fix this all felt built for developers. I wanted one window where my own key or a local model did everything.`,
-      `답변이 도중에 끊기거나 한도에 걸려 다시 보내야 했습니다. 여러 AI 서비스를 오가며 구독하고 창을 바꿔야 했고, 기존 도구들은 다 너무 개발자 위주였습니다. 창 하나에서 내 키나 로컬 모델로 다 쓰고 싶었습니다.`),
+      `AI answers kept cutting out, I was paying for several services, and the tools that could help all felt built for developers.`,
+      `AI 답이 자꾸 끊기고, 여러 서비스를 구독해야 했고, 도와줄 도구들은 다 개발자 위주였습니다.`),
     how: [
-      T(`Paste one key from ChatGPT, Gemini, Groq or Hugging Face, or install Ollama and run AI on your own machine for free.`,
-        `ChatGPT, Gemini, Groq, Hugging Face 중 키 하나만 붙이면 됩니다. 아니면 Ollama를 깔고 내 PC에서 무료로 돌립니다.`),
-      T(`It picks the model for each job by itself: something light for a short question, something strong for long reasoning.`,
-        `작업마다 모델을 알아서 고릅니다. 짧은 질문엔 가벼운 모델, 긴 추론엔 강한 모델.`),
-      T(`When an answer stalls mid-stream, it switches to a backup AI inside the same turn and finishes. No pressing Send twice.`,
-        `답이 도중에 멈추면 같은 턴 안에서 다른 AI로 넘어가 끝까지 답합니다. 전송을 다시 누를 필요가 없습니다.`),
-      T(`When a tool fails it tries another route, and when a request is vague it asks one short question.`,
-        `도구가 실패하면 다른 길을 시도하고, 요청이 모호하면 짧게 한 번 되묻습니다.`),
-      T(`What I confirm gets remembered in a local store on my machine, and I can fix or delete any of it.`,
-        `제가 확인해 준 내용은 제 PC의 로컬 저장소에 기억하고, 틀린 건 고치거나 지울 수 있습니다.`),
-      T(`Files, web search, PDFs, DOCX, images and audio. Each tool asks for consent once, the first time.`,
-        `파일, 웹 검색, PDF, DOCX, 이미지, 음성까지 다룹니다. 도구는 처음 쓸 때 한 번만 동의를 받습니다.`),
+      T(`One window for chatting with AI and handing it work.`, `AI와 대화하고 일을 맡기는 창 하나.`),
+      T(`Made for people who are not developers.`, `개발자가 아닌 사람을 위해 만들었습니다.`),
     ],
-    now: T(`Windows beta (v0.8.1-beta, 2026-07-29). It runs every day on my PC. The installer is set to go out to a waitlist.`,
-      `Windows 베타(v0.8.1-beta, 2026-07-29)이고, 매일 제 PC에서 돌아갑니다. 설치 파일은 대기자 명단으로 배포할 예정입니다.`),
-    next: T(`Memory that removes its own duplicates, cites where a fact came from and checks itself for contradictions.`,
-      `기억이 스스로 중복을 정리하고, 출처를 달고, 모순을 점검하게 만드는 게 다음입니다.`),
+    now: T(`Pre-release. It runs every day on my PC.`, `공개 준비 중이고, 매일 제 PC에서 돌아갑니다.`),
   };
 
-  FX.DETAIL.crumb = {
+  FX.DETAIL.saves = {
     why: T(
-      `"Where did I see that?" kept happening. Copied links, screenshots and posts I'd scrolled past were all in different places. I didn't want yet another bookmark folder I'd never open again.`,
-      `"그거 어디서 봤더라" 하는 일이 계속 생겼습니다. 복사한 링크, 스크린샷, 지나가며 본 글이 다 따로 흩어져 있었습니다. 다시 열어 보지도 않을 북마크 폴더를 하나 더 만들고 싶지는 않았습니다.`),
+      `"Where did I see that?" kept happening. The things I saved were scattered everywhere.`,
+      `"그거 어디서 봤더라" 하는 일이 계속 생겼습니다. 저장해 둔 것들이 다 따로 흩어져 있었습니다.`),
     how: [
-      T(`On Android and Windows it catches what I copy, posts I see on X, Threads and Instagram, screenshots and screen recordings, and saves them right away.`,
-        `Android와 Windows에서 복사한 링크와 글, X·Threads·Instagram에서 본 게시물, 스크린샷과 화면 녹화를 바로 모읍니다.`),
-      T(`Links opened in the browser and Windows downloads wait in a review queue. A batch can be cleared with one Undo.`,
-        `브라우저에서 연 링크와 다운로드는 검토 대기열에서 기다립니다. 여러 개를 한 번에 지우고 한 번에 되돌릴 수 있습니다.`),
-      T(`The You tab groups what I've saved into a few broad themes and shows it by day, week, month and quarter.`,
-        `You 탭은 모은 것을 몇 개의 큰 주제로 묶고, 일, 주, 월, 분기별로 보여 줍니다.`),
-      T(`The Today tab hands me three picks a day and learns from what I copy, post and turn down.`,
-        `Today 탭은 하루 세 개씩 골라 주고, 제가 복사하고 올리고 넘긴 것에서 배웁니다.`),
-      T(`Everything stays in a local database. Secrets are scrubbed before any AI call, and sensitive screens never go to AI at all.`,
-        `모은 것은 기기 안 로컬 DB에 둡니다. AI에 보내기 전에 비밀정보를 지우고, 민감한 화면은 아예 보내지 않습니다.`),
-      T(`Paste one API key and it finds the models that key can use. If one provider stops answering, it falls back to another.`,
-        `API 키 하나를 붙이면 쓸 수 있는 모델을 찾아 주고, 한 곳이 응답하지 않으면 다른 AI로 넘어갑니다.`),
+      T(`Collects what I save from different apps into one place.`, `여러 앱에서 저장한 것을 한곳에 모읍니다.`),
+      T(`Shows what I've been into lately.`, `요즘 내 관심사를 보여 줍니다.`),
     ],
-    not: [
-      T(`Another bookmark archive. Saved things have to come back to me, or there's no point.`, `북마크 보관함을 하나 더 만드는 것. 모은 게 다시 저한테 돌아오지 않으면 의미가 없습니다.`),
-    ],
-    now: T(`In development. Checked on real Android and Windows builds.`, `개발 중입니다. Android와 Windows 빌드까지 실기기로 확인했습니다.`),
-    next: T(`Release signing and wider device coverage before any public build.`, `공개 배포 전에 서명과 기기 범위를 갖추는 게 다음입니다.`),
+    now: T(`Pre-release.`, `공개 준비 중입니다.`),
   };
 })(window.FX);

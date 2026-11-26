@@ -1,0 +1,42 @@
+/* One frame system for every recreated product screen: same phone, same desktop window, same shadow and scale.
+   The product's own look lives inside .dev-screen; the frame belongs to the site. */
+.dev-phone {
+  position: relative; width: 250px; height: 520px; flex: none;
+  padding: 7px; border-radius: 38px; background: var(--dev-bezel);
+  box-shadow: var(--dev-shadow), inset 0 0 0 1px var(--dev-edge);
+}
+.dev-phone::before { /* camera punch hole */
+  content: ""; position: absolute; left: 50%; top: 16px; width: 9px; height: 9px; margin-left: -4.5px;
+  border-radius: 50%; background: var(--dev-bezel); z-index: 3;
+}
+.dev-phone > .dev-screen { border-radius: 31px; }
+.dev-win {
+  width: 540px; height: 340px; flex: none; display: grid; grid-template-rows: 26px 1fr;
+  border-radius: 10px; overflow: hidden; background: var(--dev-bezel);
+  box-shadow: var(--dev-shadow), 0 0 0 1px var(--dev-edge);
+}
+.dev-screen { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: Roboto, "Noto Sans KR", system-ui, sans-serif; }
+.dev-bar { display: flex; align-items: center; gap: 8px; padding: 0 0 0 10px; font: 500 10px/1 Inter, "Noto Sans KR", system-ui, sans-serif; }
+.dev-bar .wc { margin-left: auto; display: flex; height: 100%; }
+.dev-bar .wc i { width: 34px; height: 100%; position: relative; }
+.dev-bar .wc i::before, .dev-bar .wc i::after { content: ""; position: absolute; left: 50%; top: 50%; background: currentColor; opacity: .7; }
+.dev-bar .wc .mn::before { width: 9px; height: 1px; margin-left: -4.5px; }
+.dev-bar .wc .mx::before { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: none; border: 1px solid currentColor; }
+.dev-bar .wc .cl::before, .dev-bar .wc .cl::after { width: 11px; height: 1px; margin-left: -5.5px; transform: rotate(45deg); }
+.dev-bar .wc .cl::after { transform: rotate(-45deg); }
+.sbar { display: flex; justify-content: space-between; align-items: center; height: 26px; padding: 0 18px; font: 500 10px/1 Roboto, system-ui, sans-serif; }
+.sbar b { display: flex; gap: 3px; align-items: center; }
+.sbar b i { width: 12px; height: 7px; border: 1px solid currentColor; border-radius: 2px; position: relative; }
+.sbar b i::after { content: ""; position: absolute; inset: 1px; right: 30%; background: currentColor; }
+
+/* step screens inside a frame: only the current one shows */
+.dev-screen .scr { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; transition: opacity .45s, transform .45s var(--ease-out); transform: translateY(8px); pointer-events: none; }
+.dev-screen .scr.on { opacity: 1; transform: none; }
+
+/* scale frames to their slot */
+.cre .dev-phone { zoom: .72; }
+.cre .dev-win { zoom: .98; }
+@media (max-width: 1100px) { .cre .dev-win { zoom: .8; } }
+@media (max-width: 720px) { .cre .dev-win { zoom: .62; } .cre .dev-phone { zoom: .6; } }
+@media (max-width: 600px) { .re .dev-phone { zoom: .86; } }
+@media (prefers-reduced-motion: reduce) { .dev-screen .scr { transition: none; } .dev-screen * { animation: none !important; } }

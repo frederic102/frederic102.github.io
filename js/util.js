@@ -105,7 +105,14 @@ window.FX = window.FX || {};
     return { units, words };
   }
 
+  // device screens carry data-on="0,2" (the steps they show on); showScreens toggles .on for step k,
+  // screensAt marks the same in a markup string so the first render (and reduced motion) shows the right screen
+  const onAt = (list, k) => list.split(",").map(Number).includes(k);
+  function showScreens(el, k) { for (const s of el.querySelectorAll("[data-on]")) s.classList.toggle("on", onAt(s.dataset.on, k)); }
+  const screensAt = (html, k) => html.replace(/class="scr ([^"]*)" data-on="([^"]+)"/g, (m, c, on) => `class="scr ${c}${onAt(on, k) ? " on" : ""}" data-on="${on}"`);
+
   Object.assign(FX, {
+    showScreens, screensAt,
     RM, FINE, $, $$, esc, fmt, store, clamp, lerp, smoothstep, damp, rnd, tick, watch, pointer, split,
     colors: getColors, colorsDirty: () => { colors = null; },
   });
