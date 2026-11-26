@@ -1,0 +1,130 @@
+/* Hero, kinetic headline, marquee, index rows, section heads, reveals, footer. */
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100svh;
+  display: grid; align-items: end;
+  padding: 96px var(--gutter) clamp(24px, 4vh, 40px);
+  background: radial-gradient(90% 70% at 70% 30%, var(--deep), transparent 70%), var(--bg); /* no-WebGL fallback */
+}
+.field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; touch-action: pan-y; }
+.hero::after { /* keeps the type legible where the field is busiest */
+  content: ""; position: absolute; inset: auto 0 0; height: 55%; z-index: -1; pointer-events: none;
+  background: linear-gradient(to top, var(--bg) 8%, color-mix(in srgb, var(--bg) 60%, transparent) 45%, transparent);
+}
+.hero-inner { width: 100%; }
+
+/* the headline: one size rule for any length; render.js tags long lines so they step down instead of overflowing */
+.display {
+  --fs: clamp(3rem, 10vw, 12.5rem);
+  font-family: var(--f-display);
+  font-weight: 560;
+  font-stretch: 76%;
+  font-size: var(--fs);
+  line-height: .88;
+  letter-spacing: -.045em;
+  margin: 0;
+  text-wrap: balance;
+}
+.display[data-len="long"] { --fs: clamp(2.6rem, 7.4vw, 9.5rem); }
+:lang(ko) .display { --fs: clamp(2.6rem, 7.6vw, 9.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -.035em; }
+:lang(ko) .display[data-len="long"] { --fs: clamp(2.2rem, 5.8vw, 7.2rem); }
+.split { position: relative; display: inline; }
+.split .w { display: inline-block; white-space: nowrap; }
+.split .c {
+  display: inline-block; will-change: transform;
+  text-shadow: calc(var(--g, 0) * 5px) 0 color-mix(in srgb, var(--signal) 85%, transparent);
+}
+.fx .split .c { animation: c-rise 1s var(--ease-out) both; animation-delay: calc(var(--ci, 0) * 14ms + 150ms); }
+@keyframes c-rise { from { translate: 0 .55em; opacity: 0; } }
+
+.hero-foot {
+  display: grid; grid-template-columns: 1fr minmax(0, 40ch); align-items: end; gap: 20px 48px;
+  margin-top: clamp(28px, 5vh, 56px); padding-top: 18px; border-top: 1px solid var(--line-2);
+}
+.sub { margin: 0; color: var(--ink); font-size: clamp(1rem, 1.15vw, 1.14rem); line-height: 1.55; }
+.hint { margin: 0; display: flex; align-items: center; gap: 10px; color: var(--ink-3); align-self: start; }
+.hint i { width: 8px; height: 8px; background: var(--signal); border-radius: 50%; animation: breathe 2.4s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(.5); opacity: .4; } }
+
+/* marquee of frictions not accepted */
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  padding: clamp(12px, 2vw, 22px) 0;
+  margin-top: clamp(72px, 12vh, 140px);
+  transform: skewX(calc(var(--mv, 0) * -6deg));
+}
+.mq-track { display: flex; width: max-content; animation: mq 52s linear infinite; }
+.mq-set { display: flex; }
+.mq-item {
+  display: inline-flex; align-items: center; gap: .6em; padding-right: .6em;
+  font: 600 clamp(1.6rem, 4vw, 3.6rem)/1.1 var(--f-display); font-stretch: 78%; letter-spacing: -.03em;
+  white-space: nowrap; color: var(--ink-3);
+}
+.mq-item::after { content: ""; width: .32em; height: .32em; background: var(--signal); }
+@keyframes mq { to { transform: translateX(-50%); } }
+
+/* sections */
+main > section { padding: clamp(80px, 14vh, 160px) var(--gutter) 0; }
+.label {
+  display: block;
+  margin: 0 0 clamp(28px, 5vh, 56px); padding-top: 12px; border-top: 1px solid var(--line-2);
+  font: 500 .72rem/1.4 var(--f-mono); text-transform: uppercase; letter-spacing: .02em; color: var(--ink-2);
+}
+
+.rows { list-style: none; margin: 0; padding: 0; }
+.row {
+  width: 100%; text-align: left; position: relative; isolation: isolate;
+  display: grid; grid-template-columns: 64px minmax(0, 1.1fr) minmax(0, 1.4fr) 160px; gap: 16px; align-items: center;
+  padding: clamp(12px, 1.8vw, 20px) 0; border-bottom: 1px solid var(--line);
+}
+.row::before {
+  content: ""; position: absolute; inset: 0 calc(var(--gutter) * -1); z-index: -1;
+  background: var(--signal); transform: scaleY(0); transform-origin: bottom; transition: transform .45s var(--ease-out);
+}
+.row .num { font: 500 .75rem/1 var(--f-mono); color: var(--ink-3); }
+.row .t {
+  font: 600 clamp(1.8rem, 4.4vw, 4.4rem)/.95 var(--f-display); font-stretch: 78%; letter-spacing: -.04em;
+  transition: transform .5s var(--ease-out);
+}
+:lang(ko) .row .t { font-weight: 800; letter-spacing: -.03em; }
+.row .s { color: var(--ink-2); }
+.row .st { font: 500 .72rem/1.3 var(--f-mono); text-transform: uppercase; color: var(--ink-3); text-align: right; }
+.row:hover::before, .row:focus-visible::before { transform: scaleY(1); }
+.row:hover, .row:focus-visible { color: var(--on-signal); }
+.row:hover :is(.num, .s, .st), .row:focus-visible :is(.num, .s, .st) { color: var(--on-signal); }
+.row:hover .t, .row:focus-visible .t { transform: translateX(14px); }
+
+/* reveal masks (only once scripts booted; IntersectionObserver adds .in) */
+.fx .reveal { transition: clip-path 1.1s var(--ease-out), transform 1.1s var(--ease-out); }
+.fx .reveal:not(.in) { clip-path: inset(0 0 100% 0); transform: translateY(24px); }
+
+.foot {
+  margin-top: clamp(100px, 16vh, 180px);
+  padding: 20px var(--gutter) 28px; border-top: 1px solid var(--line-2);
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  color: var(--ink-3);
+}
+.foot-big {
+  display: block; width: 100%; margin: 0 0 clamp(20px, 4vh, 40px);
+  font: 600 19.5vw/.8 var(--f-display); font-stretch: 70%; letter-spacing: -.055em;
+  color: var(--ink); white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .display { --fs: 14.2vw; }
+  .display[data-len="long"] { --fs: 11.4vw; }
+  :lang(ko) .display { --fs: 12.4vw; }
+  :lang(ko) .display[data-len="long"] { --fs: 10vw; }
+  .hero-foot { grid-template-columns: 1fr; }
+  .hint { order: 2; }
+  .row { grid-template-columns: 30px 1fr; gap: 6px 12px; padding: 16px 0; }
+  .row .s, .row .st { grid-column: 2; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mq-track { animation: none; }
+  .marquee { transform: none; }
+  .hint i { animation: none; }
+  .fx .split .c { animation: none; }
+  .fx .reveal:not(.in) { clip-path: none; transform: none; }
+}

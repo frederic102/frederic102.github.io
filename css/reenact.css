@@ -1,0 +1,98 @@
+/* Reenactment stages, shared bits + Work OS. State comes from reenact.js: data-step (current) and r1..rN (reached). */
+.re {
+  --t: .55s;
+  position: relative; display: grid; gap: clamp(12px, 1.6vw, 20px); align-content: stretch;
+  font: 400 .9rem/1.4 var(--f-sans); color: var(--ink);
+}
+.re .mono { font-size: .66rem; }
+.re .dim { color: var(--ink-3); }
+.plate-body { background-image: radial-gradient(var(--line) 1px, transparent 1.2px); background-size: 18px 18px; }
+
+/* Work OS: chat on the left, the core with its apps on the right, sealed parts along the bottom */
+.re-workos {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  grid-template-areas: "chat core" "sealed sealed";
+  grid-template-rows: 1fr auto;
+}
+.re-k { margin: 0 0 10px; color: var(--ink-3); }
+.os-chat { grid-area: chat; display: flex; flex-direction: column; gap: 10px; }
+.bub {
+  background: var(--bg); border: 1px solid var(--line-2); padding: 10px 12px; border-radius: 4px 14px 14px 14px;
+  display: grid; gap: 4px; max-width: 96%;
+}
+.bub.b1 { align-self: end; border-radius: 14px 4px 14px 14px; }
+.bub b { font: 600 .72rem/1 var(--f-mono); color: var(--ink-3); }
+.bub mark { background: transparent; color: inherit; padding: 0 .1em; transition: background-color var(--t), color var(--t); }
+.re-workos.r1 .bub mark { background: var(--signal); color: var(--on-signal); }
+
+.os-core { grid-area: core; display: grid; align-content: start; gap: 10px; }
+.core-pill {
+  margin: 0; padding: 8px 12px; text-align: center; border: 1px solid var(--line-2); background: var(--bg);
+  font: 600 .8rem/1.2 var(--f-display); letter-spacing: -.01em; transition: background-color var(--t), color var(--t), border-color var(--t);
+}
+.re-workos.r2 .core-pill { background: var(--signal); color: var(--on-signal); border-color: var(--signal); }
+.os-items { display: grid; gap: 6px; }
+.item {
+  display: grid; grid-template-columns: 74px 1fr auto; align-items: center; gap: 8px;
+  padding: 7px 10px; background: var(--bg); border: 1px dashed var(--line-2);
+  opacity: 0; transform: translateX(-36px);
+  transition: opacity var(--t), transform var(--t) var(--ease-out), border-color var(--t);
+}
+.item:nth-child(2) { transition-delay: .06s; }
+.item:nth-child(3) { transition-delay: .12s; }
+.item i { font-style: normal; color: var(--accent); }
+.item em { font-style: normal; color: var(--ink-3); }
+.re-workos.r1 .item { opacity: 1; transform: none; }
+.re-workos.r2 .item { border-style: solid; border-color: var(--ink-3); }
+.ok { display: grid; }
+.ok b { grid-area: 1 / 1; font: 600 .7rem/1 var(--f-mono); padding: 5px 8px; border-radius: 999px; transition: opacity var(--t); white-space: nowrap; }
+.ok-a { border: 1px solid var(--line-2); color: var(--ink-2); }
+.ok-b { background: var(--signal); color: var(--on-signal); opacity: 0; }
+.re-workos.r3 .ok-a { opacity: 0; }
+.re-workos.r3 .ok-b { opacity: 1; }
+.re-workos.r3 .it-appr { border-color: var(--accent); }
+
+.os-apps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.os-apps li {
+  padding: 6px 8px; font-size: .74rem; border: 1px solid var(--line); background: var(--bg); color: var(--ink-2);
+  transition: background-color var(--t), color var(--t), border-color var(--t);
+}
+.os-apps .pmo { grid-column: 1 / -1; }
+.re-workos.r2 .os-apps li.lit { border-color: var(--accent); color: var(--ink); background: color-mix(in srgb, var(--signal) 22%, var(--bg)); }
+/* step 5: the same core composed for another organisation; modules it does not use unplug, a slot for any other work appears */
+.os-org { margin: 0; display: flex; gap: 4px; }
+.os-org span { padding: 4px 8px; border: 1px solid var(--line); color: var(--ink-3); transition: background-color var(--t), color var(--t), border-color var(--t); }
+.os-org .o0, .re-workos.r4 .os-org .o1 { border-color: var(--ink-2); color: var(--ink); }
+.re-workos.r4 .os-org .o0 { border-color: var(--line); color: var(--ink-3); }
+.os-apps li { transition: background-color var(--t), color var(--t), border-color var(--t), opacity var(--t), transform var(--t) var(--ease-out); }
+.os-apps .plus { display: none; grid-column: span 2; border-style: dashed; color: var(--accent); }
+.re-workos.r4 .os-apps .plus { display: block; animation: plug .5s var(--ease-out) both; }
+@keyframes plug { from { opacity: 0; transform: translateY(-8px); } }
+.re-workos.r4 .os-apps li:not(.ob):not(.plus) { opacity: .28; border-style: dashed; transform: scale(.96); }
+.re-workos.r4 .os-apps li.lit:not(.ob) { background: var(--bg); color: var(--ink-2); border-color: var(--line); }
+.re-workos.r4 .os-apps li.ob { border-color: var(--accent); color: var(--ink); background: color-mix(in srgb, var(--signal) 22%, var(--bg)); }
+.os-agents { margin: 2px 0 0; color: var(--ink-3); display: flex; align-items: center; gap: 8px; transition: color var(--t); }
+.os-agents::before { content: ""; flex: 0 0 28px; height: 1px; background: currentColor; }
+.re-workos.r2 .os-agents { color: var(--accent); }
+
+.os-sealed { grid-area: sealed; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.sl {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px; font-size: .74rem;
+  background: var(--bg-3); border: 1px solid var(--line); color: var(--ink-3);
+  transition: border-color var(--t), color var(--t);
+}
+.lock { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; }
+/* the sealed part doing the work lights up at its step, and is never opened */
+.re-workos[data-step="1"] .sl.s0, .re-workos[data-step="2"] .sl.s1, .re-workos[data-step="3"] .sl.s2 { border-color: var(--accent); color: var(--ink); }
+
+@media (min-width: 1600px) {
+  .plate-body > .re { zoom: 1.25; }
+}
+@media (max-width: 600px) {
+  .re-workos { grid-template-columns: 1fr; grid-template-areas: "chat" "core" "sealed"; grid-template-rows: none; }
+  .os-sealed { grid-template-columns: 1fr; }
+  .os-apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .re { --t: 0s; }
+}

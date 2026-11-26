@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frédéric W. Kim</title>
+<meta name="description" content="I fix the things most people have learned to put up with.">
+<meta name="color-scheme" content="dark light">
+<script>try{var t=localStorage.getItem("fx-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/scenes.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/osdiag.css">
+<link rel="stylesheet" href="css/journey.css">
+<link rel="stylesheet" href="css/detail.css">
+<link rel="stylesheet" href="css/reenact.css">
+<link rel="stylesheet" href="css/reenact-b.css">
+<link rel="stylesheet" href="css/cards-re.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<div id="page">
+  <header class="top">
+    <a class="brand" href="#top" data-top>Frédéric W. Kim <span class="mono"><span data-ui="city">Seoul</span> <time id="clock"></time></span></a>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true" data-magnetic>EN</button>
+        <button type="button" data-lang="ko" aria-pressed="false" data-magnetic>한국어</button>
+      </div>
+      <button type="button" class="seg-solo" id="theme" aria-pressed="true" aria-label="Dark mode" data-magnetic>
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <canvas class="field" id="field" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <h1 class="display" id="h1">I fix the things most people have learned to put up with.</h1>
+        <div class="hero-foot">
+          <p class="hint mono" aria-hidden="true"><i></i><span data-ui="hint">Move across the surface</span></p>
+          <p class="sub" data-ui="sub">I rebuilt my company's whole workflow as one AI-based operating system, and I changed how my own phone handles call recording and photo backup. All of it is in daily use now.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="journey" aria-labelledby="h-journey">
+      <h2 class="label reveal" id="h-journey" data-ui="journey">Ground covered</h2>
+      <div id="journey"></div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"></div>
+
+    <section class="index" aria-labelledby="h-index">
+      <h2 class="label reveal" id="h-index" data-ui="index">Index</h2>
+      <ol class="rows" id="rows"></ol>
+      <noscript><p class="muted">This page needs JavaScript to show the list.</p></noscript>
+    </section>
+
+    <section class="cases-sec" aria-labelledby="h-cases">
+      <h2 class="label reveal" id="h-cases" data-ui="cases">Things I didn't put up with</h2>
+      <div id="cases"></div>
+    </section>
+
+    <section class="also" aria-labelledby="h-also">
+      <h2 class="label reveal" id="h-also" data-ui="also">Also made</h2>
+      <div class="cards" id="cards"></div>
+    </section>
+  </main>
+
+  <footer class="foot"><span class="foot-big" aria-hidden="true">Frédéric W. Kim</span><span class="mono" data-ui="foot">Frédéric W. Kim · Seoul</span><a class="mono" href="#top" data-top>Top</a></footer>
+</div>
+
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="d-title" data-lenis-prevent hidden>
+  <div class="d-inner">
+    <div class="d-bar"><span class="mono">Frédéric W. Kim</span><button type="button" class="close" id="d-close"><span data-ui="close">Close</span></button></div>
+    <div id="d-body"></div>
+  </div>
+</div>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="js/util.js"></script>
+<script defer src="js/data.js"></script>
+<script defer src="js/detail-a.js"></script>
+<script defer src="js/detail-b.js"></script>
+<script defer src="js/osdiag.js"></script>
+<script defer src="js/detailview.js"></script>
+<script defer src="js/reenact-data.js"></script>
+<script defer src="js/reenact.js"></script>
+<script defer src="js/cards-re-data.js"></script>
+<script defer src="js/cards-re.js"></script>
+<script defer src="js/render.js"></script>
+<script defer src="js/field.js"></script>
+<script defer src="js/headline.js"></script>
+<script defer src="js/scenes.js"></script>
+<script defer src="js/detail.js"></script>
+<script defer src="js/main.js"></script>
+</body>
+</html>
