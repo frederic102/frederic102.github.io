@@ -71,8 +71,6 @@
 .cu-chip { margin-left: auto; display: flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--cu-bd); color: var(--cu-tx); font-size: 9.5px; }
 .cu-chip > i { width: 6px; height: 6px; border-radius: 50%; background: var(--cu-ok); }
 .cu-chip em { font-style: normal; }
-.cu-chip .m1, .cre-assistant[data-step="2"] .cu-chip .m0 { display: none; }
-.cre-assistant[data-step="2"] .cu-chip .m1 { display: inline; }
 .p-cu .wc { margin-left: 6px; }
 .p-cu .dev-screen { display: grid; grid-template-columns: 122px 1fr; background: var(--cu-bg); font-family: inherit; font-size: 10.5px; }
 .cu-side { background: var(--cu-sb); box-shadow: inset -1px 0 0 var(--cu-bd); padding: 10px 8px; display: flex; flex-direction: column; gap: 5px; }
@@ -84,30 +82,28 @@
 .cu-sess.on { background: var(--cu-card); color: var(--cu-tx); }
 .cu-main { position: relative; }
 .cu-main .scr { padding: 14px 22px 52px; gap: 10px; }
-.cu-drop { align-items: end; }
-.cu-menu { width: 230px; background: var(--cu-card); border: 1px solid var(--cu-bd); border-radius: 12px; padding: 8px; display: grid; gap: 3px; box-shadow: 0 10px 24px rgb(0 0 0 / .25); }
-.cu-ms { padding: 5px 7px; border-radius: 8px; background: var(--cu-in); color: var(--cu-tx3); font-size: 9.5px; }
-.cu-mh { color: var(--cu-tx3); font-size: 9px; padding: 4px 4px 0; }
-.cu-g { color: var(--cu-tx3); font-size: 8.5px; padding: 5px 4px 1px; }
-.cu-m { display: flex; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 6px; }
-.cu-m i { width: 6px; height: 6px; border-radius: 50%; background: var(--cu-tx3); }
-.cu-m span { margin-left: auto; color: var(--cu-tx3); font-size: 9px; }
-.cu-m.on { background: color-mix(in srgb, var(--cu-ac) 14%, transparent); }
-.cu-m.on i { background: var(--cu-ok); }
-.cu-user { align-self: end; max-width: 75%; padding: 7px 10px; border-radius: 16px 16px 6px 16px; background: linear-gradient(var(--cu-u1), var(--cu-u2)); display: grid; gap: 3px; }
-.cu-user small, .cu-who small { color: var(--cu-tx3); font-size: 8.5px; justify-self: end; }
-.cu-ai { display: grid; gap: 6px; }
-.cu-who { display: flex; align-items: center; gap: 6px; }
-.cu-who i { width: 14px; height: 14px; border-radius: 4px; background: var(--cu-ac); }
-.cu-txt { line-height: 1.55; color: var(--cu-tx); }
-.cu-caret { display: inline-block; width: 6px; height: 11px; margin-left: 2px; vertical-align: -2px; background: var(--cu-tx3); }
-.cre-assistant[data-step="1"] .cu-more, .cre-assistant[data-step="2"] .cu-caret { display: none; }
-.cre-assistant[data-step="1"] .cu-caret { animation: md-blink 1s steps(2) 2 both; }
-.cu-route { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-self: start; padding: 3px 8px; border-radius: 6px; background: var(--cu-card); color: var(--cu-tx2); font-size: 9.5px; opacity: 0; }
-.cu-route i { width: 6px; height: 6px; border-radius: 50%; background: var(--cu-ac); }
-.cu-route small { color: var(--cu-tx3); font-size: 8.5px; }
-.cre-assistant[data-step="2"] .cu-route { opacity: 1; transition: opacity .4s .3s; }
-.cre-assistant[data-step="2"] .cu-more { animation: rc-in .6s var(--ease-out) both; display: inline; }
+.cu-user { align-self: end; max-width: 75%; padding: 7px 10px; border-radius: 16px 16px 6px 16px; background: linear-gradient(var(--cu-u1), var(--cu-u2)); }
+/* 1: several models answer side by side */
+.cu-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.cu-col { padding: 8px; border-radius: 12px; background: var(--cu-card); border: 1px solid var(--cu-bd); display: grid; gap: 5px; align-content: start; line-height: 1.45; animation: rc-in .5s var(--ease-out) both; }
+.cu-col:nth-child(2) { animation-delay: .25s; }
+.cu-col:nth-child(3) { animation-delay: .5s; }
+.cu-mlab { display: flex; align-items: center; gap: 5px; color: var(--cu-tx2); font-size: 9px; }
+.cu-mlab i { width: 6px; height: 6px; border-radius: 50%; background: var(--cu-ac); }
+/* 2-4: presets, per skill/agent models, connected CLI tools */
+.cu-panel { background: var(--cu-card); border: 1px solid var(--cu-bd); border-radius: 12px; padding: 8px; display: grid; gap: 4px; }
+.cu-ph { color: var(--cu-tx3); font-size: 9px; padding: 2px 4px 4px; }
+.cu-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 8px; background: var(--cu-bg); animation: rc-in .45s var(--ease-out) both; }
+.cu-row:nth-of-type(3) { animation-delay: .2s; }
+.cu-row:nth-of-type(4) { animation-delay: .4s; }
+.cu-row span { display: grid; gap: 2px; }
+.cu-row small { color: var(--cu-tx3); font-size: 8.5px; }
+.cu-row em { font-style: normal; color: var(--cu-tx3); font-size: 9px; }
+.cu-row em.sel { padding: 2px 8px; border-radius: 6px; border: 1px solid var(--cu-bd); color: var(--cu-tx); }
+.cu-row em.ok { color: var(--cu-ok); }
+.cu-row.on { box-shadow: inset 0 0 0 1px var(--cu-ac); }
+.cu-row.on em { color: var(--cu-ac); }
+.cu-badge { justify-self: start; margin-top: 4px !important; padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, var(--cu-ok) 16%, transparent); color: var(--cu-ok); font-size: 9px; }
 .cu-comp { position: absolute; left: 22px; right: 22px; bottom: 12px; display: flex; justify-content: space-between; align-items: center; padding: 7px 8px 7px 12px; border-radius: 16px; background: var(--cu-in); border: 1px solid var(--cu-bd); color: var(--cu-tx3); }
 .cu-comp i { width: 18px; height: 18px; border-radius: 50%; background: var(--cu-ac); }
 

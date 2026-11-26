@@ -35,20 +35,24 @@
     `<p class="md-sub">High quality MP3 audio extraction</p></div><div class="md-card md-done"><span class="md-chip">Done</span>` +
     `<span>Extraction Complete</span><span class="md-link">Open Folder</span></div></div></div></div></div>`;
 
-  // AI desktop app: title bar with model chip, sessions sidebar, chat column (palette and wording from its theme and UI)
+  // AI desktop app: the app's window look (theme and layout from its UI), stepping through four features with generic model labels
   function assistant() {
     const C = FX.CRE.assistant;
     const side = `<div class="cu-side"><p class="cu-new">+ ${esc(L(C.newChat))}</p><p class="cu-search">${esc(L(C.search))}</p>` +
       `<p class="cu-cap">RECENT</p>${C.recent.map((t, i) => `<p class="cu-sess${i === 0 ? " on" : ""}"><i></i>${esc(L(t))}</p>`).join("")}</div>`;
-    const drop = `<div class="scr cu-drop" data-on="0"><div class="cu-menu"><p class="cu-ms">${esc(L(C.models))}</p><p class="cu-mh">Models · 3</p>` +
-      `<p class="cu-g">${esc(L(C.fast))}</p><p class="cu-m on"><i></i>qwen3:14b<span>Ollama</span></p>` +
-      `<p class="cu-g">${esc(L(C.cloud))}</p><p class="cu-m"><i></i>gemini-2.5-flash<span>Gemini</span></p><p class="cu-m"><i></i>gpt-4.1-mini<span>OpenAI</span></p></div></div>`;
-    const chat = `<div class="scr cu-chat" data-on="1,2"><p class="cu-user">${esc(L(C.ask))}<small>14:12</small></p>` +
-      `<div class="cu-ai"><p class="cu-who"><i></i><small>14:12</small></p><p class="cu-txt">${esc(L(C.a1))} ${esc(L(C.a2))}` +
-      `<span class="cu-more">${esc(L(C.a3))}</span><i class="cu-caret"></i></p></div></div>`;
+    const multi = `<div class="scr cu-multi" data-on="0"><p class="cu-user">${esc(L(C.ask))}</p><div class="cu-cols">` +
+      C.answers.map((a, i) => `<div class="cu-col"><p class="cu-mlab"><i></i>Model ${"ABC"[i]}</p><p>${esc(L(a))}</p></div>`).join("") + `</div></div>`;
+    const panel = (title, rows) => `<div class="cu-panel"><p class="cu-ph">${esc(L(title))}</p>${rows}</div>`;
+    const presets = `<div class="scr" data-on="1">${panel(C.presets, C.presetList.map(([t, m], i) =>
+      `<p class="cu-row${i === 0 ? " on" : ""}"><span>${esc(L(t))}</span><em>Model ${m}</em></p>`).join(""))}</div>`;
+    const per = `<div class="scr" data-on="2">${panel(C.perTitle, C.per.map(([t, m]) =>
+      `<p class="cu-row"><span>${esc(L(t))}</span><em class="sel">${m}</em></p>`).join(""))}</div>`;
+    const cli = `<div class="scr" data-on="3">${panel(C.cliTitle, C.cli.map((t) =>
+      `<p class="cu-row"><span>${esc(L(t))}<small>${esc(L(C.cliNote))}</small></span><em class="ok">${esc(L(C.connected))}</em></p>`).join("") +
+      `<p class="cu-badge">${esc(L(C.noNew))}</p>`)}</div>`;
     return `<div class="dev-win p-cu"><div class="dev-bar cu-title"><i class="cu-tog"></i>` +
-      `<span class="cu-chip"><i></i><em class="m0">qwen3:14b</em></span>${WIN}</div>` +
-      `<div class="dev-screen">${side}<div class="cu-main">${drop}${chat}<p class="cu-comp">${esc(L(C.composer))}<i></i></p></div></div></div>`;
+      `<span class="cu-chip"><i></i><em>Model A</em></span>${WIN}</div>` +
+      `<div class="dev-screen">${side}<div class="cu-main">${multi}${presets}${per}${cli}<p class="cu-comp">${esc(L(C.composer))}<i></i></p></div></div></div>`;
   }
 
   // capture app: Captures list and the You tab (labels from its Flutter UI, English only)

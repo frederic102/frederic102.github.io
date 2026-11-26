@@ -43,11 +43,14 @@ window.FX = window.FX || {};
 
   FX.DETAIL.assistant = {
     why: T(
-      `AI answers kept cutting out, I was paying for several services, and the tools that could help all felt built for developers.`,
-      `AI 답이 자꾸 끊기고, 여러 서비스를 구독해야 했고, 도와줄 도구들은 다 개발자 위주였습니다.`),
+      `AI tools that could really help were too complicated for someone who doesn't write code. I wanted the freedom to shape one to my work, and an app that simply helps.`,
+      `제대로 도움이 될 AI 도구는 비개발자가 쓰기엔 너무 복잡했습니다. 업무에 맞게 고도화할 수 있는 자유도와, 편하게 나를 도와주는 앱이 필요했습니다.`),
     how: [
-      T(`One window for chatting with AI and handing it work.`, `AI와 대화하고 일을 맡기는 창 하나.`),
-      T(`Made for people who are not developers.`, `개발자가 아닌 사람을 위해 만들었습니다.`),
+      T(`Ask several models at once and see the answers side by side.`, `여러 모델에 한 번에 묻고, 답을 나란히 봅니다.`),
+      T(`Presets for the setups I use often.`, `자주 쓰는 구성을 프리셋으로 저장합니다.`),
+      T(`A model chosen for each skill and each agent.`, `스킬과 에이전트마다 모델을 따로 정합니다.`),
+      T(`The CLI tools I already use come in as they are, so my existing subscriptions keep working. No new subscription.`,
+        `쓰던 CLI 도구를 그대로 가져와, 지금 구독을 그대로 씁니다. 새 구독이 필요 없습니다.`),
     ],
     now: T(`Pre-release. It runs every day on my PC.`, `공개 준비 중이고, 매일 제 PC에서 돌아갑니다.`),
   };
