@@ -1,0 +1,24 @@
+/* Company system, layered view (js/stackdiag.js). Plain HTML so it reflows on a phone. */
+.sd { margin: 0; padding: 0 0 clamp(40px, 8vh, 88px); }
+.sd-grid { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 14px; }
+.sd-stack { display: flex; flex-direction: column; }
+.sd-l { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 14px 16px; border: 1px solid var(--line-2); background: var(--bg-2); }
+.sd-core { background: var(--signal); border-color: var(--signal); }
+.sd-core .sd-k, .sd-core .sd-t, .sd-core .sd-d { color: var(--on-signal); }
+.sd-k { margin: 0; font: 500 .7rem/1.5 var(--f-mono); text-transform: uppercase; color: var(--ink-3); }
+.sd-tag { display: block; width: fit-content; margin-top: 6px; padding: 1px 6px; border: 1px dashed var(--accent); color: var(--accent); }
+.sd-t { margin: 0 0 4px; font: 600 1rem/1.45 var(--f-sans); color: var(--ink); }
+.sd-d { margin: 0; font: 400 .86rem/1.55 var(--f-sans); color: var(--ink-2); }
+.sd-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; }
+.sd-chips li { padding: 3px 9px; border: 1px solid var(--line-2); background: var(--bg); font: 500 .8rem/1.4 var(--f-sans); color: var(--ink); }
+.sd-arrow { display: block; width: 1px; height: 14px; margin: 0 auto; background: var(--ink-3); }
+.sd-rail, .sd-rules { padding: 14px 16px; border: 1px solid var(--accent); }
+.sd-rail ul, .sd-rules ul { margin: 8px 0 0; padding: 0; list-style: none; }
+.sd-rail li, .sd-rules li { padding: 6px 0; border-top: 1px solid var(--line); font: 400 .86rem/1.5 var(--f-sans); color: var(--ink); }
+.sd-rules { margin-top: 14px; border-color: var(--line-2); }
+.sd-rules ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 14px; }
+@media (max-width: 760px) {
+  .sd-grid { grid-template-columns: 1fr; }
+  .sd-l { grid-template-columns: 1fr; gap: 6px; }
+  .sd-rules ul { grid-template-columns: 1fr; }
+}

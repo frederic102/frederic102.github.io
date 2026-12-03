@@ -39,11 +39,17 @@ window.FX = window.FX || {};
   // x = friction line, y = the fix (marked)
   FX.ITEMS = [
     { id: "workos", kind: "case", name: T("Work OS", "업무 OS"), title: T("Work OS", "업무 OS"), meta: T("At work", "회사에서"),
-      s: T("Every team on its own file version.", "팀마다 다른 버전의 파일."), st: T("90% less eval data work", "평가 데이터 시간 90% 단축"),
+      s: T("Every team on its own file version.", "팀마다 다른 버전의 파일."), st: T("In use company-wide", "전사 사용 중"),
       x: T(`Everyone on a different version of the file, every team talking from inside its own silo.`,
            `각자 다른 버전의 파일, 사일로에 갇힌 소통.`),
       y: T(`The company's work, rebuilt as one AI-based OS. Planned, built and run.`,
            `회사 업무 전체를 하나의 AI 기반 OS로. 기획부터 구축, 운영까지.`) },
+    { id: "books", kind: "case", name: T("Company books", "회사 장부"), title: T("Company books, in-house", "회사 장부를 사내로"), meta: T("At work", "회사에서"),
+      s: T("Numbers gathered by hand.", "손으로 모으던 숫자."), st: T("Checked against the old books", "기존 장부와 대조 검증"),
+      x: T(`Budget and reporting data sat in spreadsheets and people's memory. Just gathering it took a day.`,
+           `예산과 보고 데이터가 엑셀과 개인 기억에 흩어져, 취합에만 하루씩 걸렸습니다.`),
+      y: T(`The books moved onto the company's own system, from an approved expense to the financial statements.`,
+           `회사 장부를 사내 시스템으로. 결재된 비용에서 재무제표까지 한 흐름으로.`) },
     // products not yet public go by a plain description instead of their name (owner 2026-11-27); MiDa keeps its name
     { id: "recorder", kind: "case", name: T("Call recorder", "통화 녹음 앱"), title: T("Call recorder", "통화 녹음 앱"), meta: T("Android", "안드로이드"),
       s: T("Stock Android records only some calls.", "일부 통화만 녹음되는 순정 안드로이드."), st: T("Pre-release", "공개 준비 중"),

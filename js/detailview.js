@@ -16,7 +16,9 @@
   // body items are paragraphs, or "diagram" for the Work OS diagram at that point in the flow
   const part = (b, k) => (b === "diagram"
     ? `<figure class="d-diagram reveal">${FX.osdiag.html()}</figure>`
-    : `<p class="d-p${k === 0 ? " d-lead" : ""} reveal">${fmt(L(b))}</p>`);
+    : b === "stack"
+      ? `<figure class="d-diagram reveal">${FX.stackdiag.html()}</figure>`
+      : `<p class="d-p${k === 0 ? " d-lead" : ""} reveal">${fmt(L(b))}</p>`);
 
   FX.detailView = (it) => {
     const i = FX.ITEMS.indexOf(it), D = FX.DETAIL[it.id] || {};

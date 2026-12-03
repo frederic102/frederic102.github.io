@@ -3,7 +3,8 @@
   const root = document.documentElement;
   // run FX[mod][fn] if that module loaded; a missing or throwing module never takes the page down
   const safe = (mod, fn) => { try { FX[mod]?.[fn]?.(); } catch (e) { console.warn(e); } };
-  FX.lang = FX.store("fx-lang") === "ko" ? "ko" : "en";
+  const qLang = new URLSearchParams(location.search).get("lang");
+  FX.lang = (qLang === "ko" || qLang === "en") ? qLang : (FX.store("fx-lang") === "ko" ? "ko" : "en");
 
   function setLang(l) {
     safe("scroll", "revert");
